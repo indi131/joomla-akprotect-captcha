@@ -1,0 +1,23 @@
+# Ignore local deploy tools, dumps, secrets
+*.py
+!docs/**/*.py
+remote-study/
+remote-study_*
+*.bak*
+*.bak-*
+qf_where_out.txt
+.env
+.env.*
+**/configuration.php
+**/*password*
+**/*secret*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Optional local zip rebuilds (keep one dist if needed)
+# *.zip

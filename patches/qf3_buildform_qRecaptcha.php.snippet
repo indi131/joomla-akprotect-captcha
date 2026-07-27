@@ -1,0 +1,23 @@
+<?php
+/**
+ * ПАТЧ для components/com_qf3/classes/buildform.php
+ * Заменить метод qRecaptcha() целиком на этот код.
+ */
+protected function qRecaptcha($field, $id)
+{
+	$html = '';
+	if ($this->user->get('guest') || ! $this->get('show', $field)) {
+		JPluginHelper::importPlugin('captcha');
+		$plugin = JFactory::getConfig()->get('captcha');
+		if (empty($plugin) || $plugin === '0') {
+			$plugin = 'akprotect';
+		}
+		$captcha = JCaptcha::getInstance($plugin);
+		$captcha->initialise('qf_akprotect_' . $id);
+		$html .= '<div class="qf3 qfcaptcha' . $this->boxClass($field) . '">';
+		$html .= $this->getLabel($field);
+		$html .= $captcha->display('akprotect', 'qf_akprotect_' . $id, 'required');
+		$html .= '</div>';
+	}
+	return $html;
+}

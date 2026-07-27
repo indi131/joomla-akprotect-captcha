@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="3.10" type="plugin" group="captcha" method="upgrade">
+	<name>CAPTCHA - Yandex SmartCaptcha / Простая</name>
+	<author>Autokraski Kaliningrad</author>
+	<creationDate>July 2026</creationDate>
+	<copyright>Copyright (C) 2026</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<authorEmail></authorEmail>
+	<version>1.0.0</version>
+	<description><![CDATA[
+		<strong>Защита форм от спама</strong> для Joomla 3.10 / VirtueMart.<br/>
+		Режимы: <em>Простая математическая капча</em> (работает сразу) и <em>Yandex SmartCaptcha</em> (ключи вводятся позже).<br/><br/>
+		Подробная инструкция по подключению к Call Me Back, QuickForm 3 и One Page Checkout — во вкладке «Инструкция» ниже.
+	]]></description>
+
+	<files>
+		<filename plugin="akprotect">akprotect.php</filename>
+		<filename>index.html</filename>
+		<folder>media</folder>
+		<folder>fields</folder>
+	</files>
+
+	<config>
+		<fields name="params" addfieldpath="/plugins/captcha/akprotect/fields">
+			<fieldset name="basic" label="Основные настройки">
+				<field
+					name="mode"
+					type="list"
+					label="Тип капчи"
+					description="Пока ключи Yandex не выданы — используйте «Простая капча»."
+					default="custom"
+				>
+					<option value="custom">Простая капча (математика)</option>
+					<option value="yandex">Yandex SmartCaptcha</option>
+				</field>
+
+				<field name="spacer_yandex" type="spacer" label="&lt;h3&gt;Yandex SmartCaptcha&lt;/h3&gt;" />
+
+				<field
+					name="yandex_client_key"
+					type="text"
+					label="Ключ клиента (client key)"
+					description="Публичный ключ из консоли Yandex Cloud (префикс ysc1_). Нужен только в режиме Yandex."
+					default=""
+					class="input-xxlarge"
+					size="60"
+				/>
+
+				<field
+					name="yandex_server_key"
+					type="password"
+					label="Ключ сервера (server key)"
+					description="Секретный ключ (префикс ysc2_). Никому не передавайте."
+					default=""
+					filter="raw"
+					class="input-xxlarge"
+					size="60"
+				/>
+
+				<field
+					name="yandex_hl"
+					type="list"
+					label="Язык виджета Yandex"
+					default="ru"
+				>
+					<option value="ru">Русский</option>
+					<option value="en">English</option>
+					<option value="be">Беларуская</option>
+					<option value="kk">Қазақша</option>
+					<option value="uk">Українська</option>
+					<option value="tr">Türkçe</option>
+				</field>
+
+				<field
+					name="yandex_invisible"
+					type="radio"
+					label="Невидимая SmartCaptcha"
+					description="Расширенный режим. Обычным формам лучше оставить «Нет»."
+					default="0"
+					class="btn-group btn-group-yesno"
+				>
+					<option value="1">Да</option>
+					<option value="0">Нет</option>
+				</field>
+
+				<field name="spacer_custom" type="spacer" label="&lt;h3&gt;Простая капча&lt;/h3&gt;" />
+
+				<field
+					name="custom_ops"
+					type="list"
+					label="Операции в примере"
+					description="Какие примеры показывать пользователю"
+					default="add,sub"
+				>
+					<option value="add">Только сложение</option>
+					<option value="add,sub">Сложение и вычитание</option>
+					<option value="add,sub,mul">Сложение, вычитание и умножение</option>
+				</field>
+
+				<field
+					name="custom_min"
+					type="number"
+					label="Минимальное число"
+					default="1"
+					min="1"
+					max="99"
+				/>
+
+				<field
+					name="custom_max"
+					type="number"
+					label="Максимальное число"
+					default="9"
+					min="1"
+					max="99"
+				/>
+
+				<field
+					name="custom_ttl"
+					type="number"
+					label="Время жизни примера (сек)"
+					description="После истечения нужно обновить капчу."
+					default="600"
+					min="60"
+					max="3600"
+				/>
+			</fieldset>
+
+			<fieldset name="instructions" label="Инструкция">
+				<field
+					name="help_text"
+					type="akhelp"
+					label="Инструкция по установке и подключению"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

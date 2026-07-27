@@ -1,0 +1,12 @@
+<?php
+/**
+ * ПАТЧ для components/com_onepage/helpers/captcha.php
+ * Заменить строку:
+ *   $captcha = JCaptcha::getInstance('recaptcha');
+ * на блок ниже.
+ */
+$plugin = JFactory::getConfig()->get('captcha');
+if (empty($plugin) || $plugin === '0') {
+	$plugin = 'akprotect';
+}
+$captcha = JCaptcha::getInstance($plugin);

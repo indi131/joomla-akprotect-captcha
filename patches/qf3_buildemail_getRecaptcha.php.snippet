@@ -1,0 +1,25 @@
+<?php
+/**
+ * ПАТЧ для components/com_qf3/classes/buildemail.php
+ * Заменить метод getRecaptcha() целиком на этот код.
+ */
+protected function getRecaptcha($field)
+{
+	if ($this->ajaxform && $this->app->input->get('mod') != 'qfajax') {
+		return;
+	}
+	if ($this->user->get('guest') || ! $this->get('show', $field)) {
+		$plugin = JFactory::getConfig()->get('captcha');
+		if (empty($plugin) || $plugin === '0') {
+			$plugin = 'akprotect';
+		}
+		try {
+			$captcha = JCaptcha::getInstance($plugin);
+			if (!$captcha->checkAnswer(null)) {
+				$this->errormes[] = 'Капча не пройдена';
+			}
+		} catch (Exception $e) {
+			$this->errormes[] = $e->getMessage();
+		}
+	}
+}
